@@ -1,150 +1,113 @@
-// Header scroll
+// Sticky header state
+const header = document.getElementById('header');
 window.addEventListener('scroll', () => {
-    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
-});
+    header.classList.toggle('scrolled', window.scrollY > 24);
+}, { passive: true });
 
-// Create particles
-function createParticles() {
-    const container = document.getElementById('particles');
-    for (let i = 0; i < 30; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        particle.style.left = Math.random() * 100 + '%';
-        particle.style.top = Math.random() * 100 + '%';
-        particle.style.animation = `float ${Math.random() * 3 + 4}s infinite ease-in-out`;
-        particle.style.animationDelay = Math.random() * 2 + 's';
-        container.appendChild(particle);
-    }
-}
-createParticles();
+// Accessible mobile menu toggle
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const primaryNav = document.getElementById('primaryNav');
 
-// Reviews
-const reviews = [
-    {
-        name: "Adebayo Johnson",
-        location: "Lagos, Nigeria",
-        avatar: "AJ",
-        rating: 5,
-        text: "Outstanding work! Tech Octopus created a fantastic e-commerce platform for our business. The design is modern and the functionality is perfect. Our online sales have increased by 400% since launch!"
-    },
-    {
-        name: "Sarah Mitchell",
-        location: "Toronto, Canada",
-        avatar: "SM",
-        rating: 5,
-        text: "Exceptional service and expertise. They took our complex requirements and turned them into a beautiful, functional website. The team was professional throughout the entire project."
-    },
-    {
-        name: "Michael Roberts",
-        location: "New York, USA",
-        avatar: "MR",
-        rating: 5,
-        text: "Tech Octopus transformed our online presence completely. Their attention to detail and professional approach exceeded our expectations. The website they built has increased our leads by 300%!"
-    },
-    {
-        name: "Klaus Mueller",
-        location: "Berlin, Germany",
-        avatar: "KM",
-        rating: 5,
-        text: "Incredible team! They developed a custom web application that perfectly handles our inventory management. Great technical skills and excellent communication throughout the project."
-    },
-    {
-        name: "James Wilson",
-        location: "London, UK",
-        avatar: "JW",
-        rating: 5,
-        text: "Professional, creative, and reliable. Tech Octopus helped us launch our fintech platform with advanced security features. The user interface is intuitive and performs flawlessly."
-    },
-    {
-        name: "Ngozi Eze",
-        location: "Lagos, Nigeria",
-        avatar: "NE",
-        rating: 5,
-        text: "Tech Octopus built our e-commerce platform and the results have been phenomenal. Our sales increased by 350% in just 3 months. Highly recommended!"
-    },
-    {
-        name: "Raj Patel",
-        location: "Mumbai, India",
-        avatar: "RP",
-        rating: 5,
-        text: "The scalable architecture they designed handles our traffic spikes without issues. Perfect for our growing e-commerce business. Truly exceptional work!"
-    },
-    {
-        name: "Sophie Laurent",
-        location: "Paris, France",
-        avatar: "SL",
-        rating: 5,
-        text: "Our luxury brand's website reflects exactly the premium experience we wanted. The image loading animations are particularly stunning."
-    }
-];
-
-let currentReview = 0;
-const reviewContainer = document.getElementById('reviewContainer');
-const reviewIndicators = document.getElementById('reviewIndicators');
-let reviewInterval;
-
-// Create indicators
-reviews.forEach((_, i) => {
-    const btn = document.createElement('button');
-    btn.className = `indicator ${i === 0 ? 'active' : ''}`;
-    btn.onclick = () => showReview(i);
-    reviewIndicators.appendChild(btn);
-});
-
-function showReview(index) {
-    currentReview = index;
-    const review = reviews[index];
-    
-    document.querySelectorAll('.indicator').forEach((ind, i) => {
-        ind.classList.toggle('active', i === index);
+if (mobileMenuBtn && primaryNav) {
+    mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = primaryNav.classList.toggle('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        mobileMenuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
     });
 
-    reviewContainer.innerHTML = `
-        <div class="review-card active">
-            <div class="review-quote"><i class="fas fa-quote-left"></i></div>
-            <div class="review-stars">${'<i class="fas fa-star"></i>'.repeat(5)}</div>
-            <p class="review-text">"${review.text}"</p>
-            <div class="review-author">
-                <div class="review-avatar">${review.avatar}</div>
-                <div class="review-author-info">
-                    <h4>${review.name}</h4>
-                    <span>${review.location}</span>
-                </div>
-            </div>
-        </div>
-    `;
+    primaryNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            primaryNav.classList.remove('is-open');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenuBtn.setAttribute('aria-label', 'Open navigation menu');
+        });
+    });
 }
 
-showReview(0);
+// Wayfinding: mark active section in primary navigation
+const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
 
-function autoRotate() {
-    reviewInterval = setInterval(() => {
-        currentReview = (currentReview + 1) % reviews.length;
-        showReview(currentReview);
-    }, 5000);
+const observer = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = `#${entry.target.id}`;
+            navLinks.forEach((link) => {
+                if (link.getAttribute('href') === id) {
+                    link.setAttribute('aria-current', 'page');
+                } else {
+                    link.removeAttribute('aria-current');
+                }
+            });
+        });
+    },
+    { rootMargin: '-30% 0px -60% 0px' }
+);
+
+sections.forEach((section) => observer.observe(section));
+
+// Contact form validation & submission feedback
+const contactForm = document.getElementById('contactForm');
+const nameInput = document.getElementById('name');
+const emailInput = document.getElementById('email');
+const messageInput = document.getElementById('message');
+const submitBtn = document.getElementById('submitBtn');
+const formStatus = document.getElementById('formStatus');
+
+function validateField(input, errorId, message) {
+    const errorEl = document.getElementById(errorId);
+    const value = input.value.trim();
+    const isEmail = input.type === 'email';
+    const valid = value.length > 0 && (!isEmail || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
+
+    input.setAttribute('aria-invalid', String(!valid));
+    errorEl.textContent = valid ? '' : message;
+    return valid;
 }
-autoRotate();
 
-reviewContainer.addEventListener('mouseenter', () => clearInterval(reviewInterval));
-reviewContainer.addEventListener('mouseleave', autoRotate);
+nameInput.addEventListener('blur', () => {
+    validateField(nameInput, 'nameError', 'Enter your name so we know who we are speaking with.');
+});
 
-document.querySelector('.review-nav.prev').onclick = () => {
-    currentReview = (currentReview - 1 + reviews.length) % reviews.length;
-    showReview(currentReview);
-};
+emailInput.addEventListener('blur', () => {
+    validateField(emailInput, 'emailError', 'Enter a valid email address (for example, name@company.com).');
+});
 
-document.querySelector('.review-nav.next').onclick = () => {
-    currentReview = (currentReview + 1) % reviews.length;
-    showReview(currentReview);
-};
+messageInput.addEventListener('blur', () => {
+    validateField(messageInput, 'messageError', 'Briefly describe your website or application goals.');
+});
 
-// Contact form
-document.getElementById('contactForm').addEventListener('submit', (e) => {
+contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const message = document.getElementById('message').value;
-    
-    window.location.href = `mailto:cogbonna9991@gmail.com?subject=Message from ${name}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
-    e.target.reset();
+
+    const isNameValid = validateField(nameInput, 'nameError', 'Enter your name so we know who we are speaking with.');
+    const isEmailValid = validateField(emailInput, 'emailError', 'Enter a valid email address (for example, name@company.com).');
+    const isMessageValid = validateField(messageInput, 'messageError', 'Briefly describe your website or application goals.');
+
+    if (!isNameValid || !isEmailValid || !isMessageValid) {
+        const firstInvalid = contactForm.querySelector('[aria-invalid="true"]');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+    }
+
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const message = messageInput.value.trim();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Opening email client…';
+
+    const subject = encodeURIComponent(`Project inquiry from ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nProject summary:\n${message}`);
+    window.location.href = `mailto:cogbonna9991@gmail.com?subject=${subject}&body=${body}`;
+
+    setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send project inquiry';
+        formStatus.textContent = 'Your email draft has been opened. You can also message us directly on WhatsApp.';
+        contactForm.reset();
+    }, 600);
 });
