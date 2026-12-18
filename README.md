@@ -1,6 +1,6 @@
 # TechOctopus NG
 
-Classic developer-studio website for TechOctopus NG (Port Harcourt), built as a small Express app.
+Classic developer-studio website for TechOctopus NG (Lagos), built as a small Express app.
 
 ## Run locally
 
