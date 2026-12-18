@@ -1,0 +1,5 @@
+# Static fallback so the existing Netlify site keeps working if this repo
+# is deployed there: Netlify serves public/ (the brief form then opens
+# WhatsApp directly). The full Express app runs on a Node host instead.
+[build]
+  publish = "public"

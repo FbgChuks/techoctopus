@@ -1,0 +1,9 @@
+# Render Blueprint for the Express app (optional Node-host route).
+services:
+  - type: web
+    name: techoctopus-ng
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
