@@ -4,9 +4,12 @@
 [build]
   publish = "public"
 
-# Share image: /og.png is rendered from og.svg by Netlify Image CDN.
+[functions]
+  directory = "netlify/functions"
+
+# Share image: /og.png is served by the og function (embedded PNG).
 [[redirects]]
   from = "/og.png"
-  to = "/.netlify/images?url=/og.svg&w=1200&h=630&fm=png"
+  to = "/.netlify/functions/og"
   status = 200
   force = true
