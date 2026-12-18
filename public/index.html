@@ -425,8 +425,7 @@
           <span class="term-tab"><b>checkout.js</b></span>
           <span class="term-lang">NODE · EXPRESS</span>
         </div>
-<pre aria-hidden="true"><span class="tok-c">// orders that used to die in the DMs</span>
-<span class="tok-k">const</span> router <span class="tok-p">=</span> <span class="tok-f">require</span>(<span class="tok-s">"express"</span>).<span class="tok-f">Router</span>();
+<pre aria-hidden="true"><span class="tok-k">const</span> router <span class="tok-p">=</span> <span class="tok-f">require</span>(<span class="tok-s">"express"</span>).<span class="tok-f">Router</span>();
 
 router.<span class="tok-f">post</span>(<span class="tok-s">"/checkout"</span>, <span class="tok-k">async</span> (req, res) <span class="tok-p">=&gt;</span> {
   <span class="tok-k">const</span> order   <span class="tok-p">=</span> <span class="tok-k">await</span> orders.<span class="tok-f">create</span>(req.body);
@@ -435,8 +434,7 @@ router.<span class="tok-f">post</span>(<span class="tok-s">"/checkout"</span>, <
   res.<span class="tok-f">json</span>({ orderId: order.id,
              url: payment.url });
 });
-
-<span class="tok-c">// tracked → paid → fulfilled</span></pre>
+</pre>
         <div class="term-out" aria-hidden="true">
           <span class="prompt">$</span> npm run build<br>
           <span class="ok">✓</span> build complete · 0 errors<br>
@@ -444,7 +442,6 @@ router.<span class="tok-f">post</span>(<span class="tok-s">"/checkout"</span>, <
           <span class="ok">✓</span> live <span class="cursor"></span>
         </div>
       </div>
-      <p class="term-caption">// illustrative snippet — swap in real code from a shipped project</p>
     </div>
   </div>
 </div>
@@ -598,7 +595,7 @@ router.<span class="tok-f">post</span>(<span class="tok-s">"/checkout"</span>, <
         <div class="stack-cell"><div class="stack-name">WordPress</div><div class="stack-role">Content sites clients can edit</div></div>
         <div class="stack-cell"><div class="stack-name">Tailwind</div><div class="stack-role">Fast, consistent styling</div></div>
       </div>
-      <p class="stack-note">// also: HTML · CSS · JavaScript · SQLite · Git &amp; GitHub · REST APIs · Figma &nbsp;&nbsp;·&nbsp;&nbsp; <a href="https://github.com/FbgChuks" target="_blank" rel="noopener">github.com/FbgChuks</a></p>
+      <p class="stack-note">Also: HTML · CSS · JavaScript · SQLite · Git &amp; GitHub · REST APIs · Figma &nbsp;&nbsp;·&nbsp;&nbsp; <a href="https://github.com/FbgChuks" target="_blank" rel="noopener">github.com/FbgChuks</a></p>
     </div>
   </div>
 </section>
@@ -852,7 +849,6 @@ router.<span class="tok-f">post</span>(<span class="tok-s">"/checkout"</span>, <
     <div class="foot-bottom">
       <span>© <span id="year">2026</span> TechOctopus NG</span>
       <span class="spacer"></span>
-      <span>// colophon: Express + hand-built HTML/CSS, Archivo &amp; IBM Plex Mono, no template</span>
     </div>
   </div>
 </footer>
@@ -912,9 +908,6 @@ router.<span class="tok-f">post</span>(<span class="tok-s">"/checkout"</span>, <
     var fallbackUrl = "https://wa.me/2348125932792?text=" + encodeURIComponent(lines.join("\n"));
     status.style.color = "#34d399";
     status.textContent = "✓ Opening WhatsApp with your brief pre-filled…";
-    // Preferred path: the Express /api/brief endpoint validates the brief
-    // and returns the WhatsApp link. If the page is served statically
-    // (no server), fall back to opening WhatsApp directly.
     fetch("/api/brief", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
