@@ -3,3 +3,10 @@
 # WhatsApp directly). The full Express app runs on a Node host instead.
 [build]
   publish = "public"
+
+# Share image: /og.png is rendered from og.svg by Netlify Image CDN.
+[[redirects]]
+  from = "/og.png"
+  to = "/.netlify/images?url=/og.svg&w=1200&h=630&fm=png"
+  status = 200
+  force = true
